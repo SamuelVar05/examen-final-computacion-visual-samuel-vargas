@@ -124,13 +124,52 @@ Se emplea el método de Otsu para calcular automáticamente un umbral óptimo qu
 
 ---
 
-## Parámetros utilizados
+## Parámetros y decisiones técnicas
 
-| Operación | Parámetros |
-|------------|------------|
-| Gaussian Blur | Kernel (5,5), Sigma = 0 |
-| Canny | Threshold1 = 100, Threshold2 = 200 |
-| Segmentación | Otsu Threshold |
+### Conversión a escala de grises
+
+Se convirtió la imagen a escala de grises para reducir la complejidad de la información visual y facilitar las etapas posteriores de procesamiento. Muchas técnicas de visión por computador, como la detección de bordes y la segmentación, operan de manera más eficiente sobre imágenes monocromáticas.
+
+### Conversión al espacio HSV
+
+Se generó una representación adicional en el espacio de color HSV debido a que separa la información de color (Hue) de la intensidad (Value). Este espacio de color es ampliamente utilizado en tareas de segmentación y análisis de objetos basados en color.
+
+### Suavizado Gaussiano
+
+Se aplicó un filtro Gaussiano con un kernel de tamaño (5,5) y sigma igual a 0.
+
+**Justificación:**
+- Reduce el ruido presente en la imagen.
+- Disminuye pequeñas variaciones de intensidad.
+- Mejora la estabilidad de la detección de bordes.
+- El tamaño (5,5) proporciona un equilibrio adecuado entre reducción de ruido y conservación de detalles.
+
+### Detección de bordes mediante Canny
+
+Se utilizó el algoritmo Canny con los parámetros:
+
+- Threshold1 = 100
+- Threshold2 = 200
+
+**Justificación:**
+- Canny es uno de los detectores de bordes más robustos y utilizados.
+- El umbral inferior (100) permite conservar bordes relevantes.
+- El umbral superior (200) ayuda a descartar ruido y contornos poco significativos.
+- Estos valores ofrecen un resultado equilibrado para imágenes de propósito general.
+
+### Segmentación mediante Otsu
+
+Se utilizó umbralización automática de Otsu.
+
+**Justificación:**
+- No requiere definir manualmente un umbral.
+- Calcula automáticamente el valor óptimo a partir del histograma de la imagen.
+- Facilita la separación entre regiones de interés y fondo.
+- Es una técnica sencilla, eficiente y adecuada para demostrar una etapa básica de segmentación.
+
+### Almacenamiento de resultados
+
+Se decidió guardar cada etapa del procesamiento de forma independiente para facilitar la comparación visual entre transformaciones y permitir el análisis de cómo cada operación modifica la imagen original.
 
 ---
 
