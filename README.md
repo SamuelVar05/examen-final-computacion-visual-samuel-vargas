@@ -136,7 +136,7 @@ ejercicio2/README.md
 Ingresar al directorio correspondiente:
 
 ```bash
-cd ejercicio1
+cd ejercicio_1_procesamiento_visual
 ```
 
 Crear entorno virtual:
